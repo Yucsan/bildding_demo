@@ -1,0 +1,51 @@
+.react-datepicker {
+  font-family: "Inter", sans-serif;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  z-index: 9999;
+}
+.react-datepicker__header {
+  background-color: #003366;
+  color: white;
+  border-bottom: none;
+}
+
+/* ✅ Texto del mes (May 2025) */
+.react-datepicker__current-month {
+  color: white;
+  font-weight: bold;
+}
+
+/* ✅ Texto de los días de la semana (Su Mo Tu We Th Fr Sa) */
+.react-datepicker__day-name {
+  color: white;
+  font-weight: 500;
+}
+
+.react-datepicker__header {
+  background-color: #003366;
+  border-bottom: none;
+}
+
+.react-datepicker__current-month {
+  font-weight: bold;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: #ff6600;
+  color: white;
+}
+
+.react-datepicker__day:hover {
+  background-color: #f0f0f0;
+}
+
+.react-datepicker__triangle {
+  display: none;
+}
+.datepicker-error {
+  border: 1px solid red !important;
+  border-radius: 4px;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${title}">Notificación Bildding</title>
+  <style type="text/css">
+    /* Reset y responsive minimal */
+    body, table, td, a { -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    img { -ms-interpolation-mode:bicubic; }
+    body { margin:0 !important; padding:0 !important; width:100% !important; background:#e5e5e5; }
+    table { border-collapse:collapse !important; }
+
+    @media screen and (max-width:600px) {
+      .email-container { width:100% !important; }
+      .fluid { max-width:100% !important; height:auto !important; }
+      .button { display:block !important; width:100% !important; text-align:center !important; }
+    }
+  </style>
+</head>
+<body>
+  <center style="width:100%; background:#e5e5e5; padding:20px 0;">
+    <!-- Contenedor principal -->
+    <table role="presentation"
+           class="email-container"
+           style="max-width:600px; width:100%; background:#ffffff; border-radius:8px; overflow:hidden;"
+           cellpadding="0" cellspacing="0">
+      
+      <!-- HEADER -->
+      <tr>
+        <td th:insert="fragments :: email-header"></td>
+      </tr>
+
+      <!-- BODY -->
+      <tr>
+        <td style="padding:30px; font-family:Arial, sans-serif; color:#333;">
+          <p style="margin:0 0 20px; font-size:16px; line-height:1.5;">
+            Hola <strong th:text="${userName}">Usuario</strong>,
+          </p>
+          <h2 style="margin:0 0 20px; font-size:22px; color:#003366; line-height:1.2;"
+              th:text="${title}">Asunto de la notificación</h2>
+          <p style="margin:0 0 25px; font-size:14px; line-height:1.6;"
+             th:utext="${message}">
+            Texto del mensaje…
+          </p>
+
+          <!-- BOTÓN -->
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+            <tr th:if="${showButton}">
+              <td>
+                <!-- Caso con rol -->
+			      <a th:if="${role != null}"
+			         th:href="${actionUrl + '&role=' + role}"
+			         class="button"
+			          style="
+                     font-family:Arial, sans-serif;
+                     font-size:16px;
+                     color:#ffffff;
+                     background:#ff6600;
+                     text-decoration:none;
+                     padding:12px 24px;
+                     border-radius:4px;
+                     display:inline-block;
+                     font-weight:bold;
+                   ">
+			        <span th:text="${buttonText}">Ver proyecto</span>
+			      </a>
+			      <!-- Caso sin rol (p. ej. reset-password) -->
+			      <a th:unless="${role != null}"
+			         th:href="${actionUrl}"
+			         class="button"
+			          style="
+                     font-family:Arial, sans-serif;
+                     font-size:16px;
+                     color:#ffffff;
+                     background:#ff6600;
+                     text-decoration:none;
+                     padding:12px 24px;
+                     border-radius:4px;
+                     display:inline-block;
+                     font-weight:bold;
+                   ">
+			        <span th:text="${buttonText}">Restablecer contraseña</span>
+			      </a>
+              </td>
+            </tr>
+          </table>
+          <tr th:if="${bidderCard}" align="center">
+			  <td style="padding: 0 30px;" th:insert="fragments :: bidder-card"></td>
+		  </tr>
+		  <tr th:if="${clientCard}" align="center">
+		 	<td style="padding: 0 30px;" th:insert="fragments :: client-card"></td>
+		</tr>
+        </td>
+      </tr>
+
+      <!-- FOOTER -->
+      <tr>
+        <td th:insert="fragments :: email-footer"></td>
+      </tr>
+
+    </table>
+  </center>
+</body>
+</html>

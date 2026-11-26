@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+     * { box-sizing: border-box; }
+	  html, body {
+	    font-family: 'Arial', sans-serif;
+	    color: #333;
+	    font-size: 13px;
+	    margin: 0;
+	    padding: 0;
+	    width: 100%;
+	    height: 100%;
+	  }
+	  .container {
+	    padding: 40px 50px;
+	    width: 100%;
+	  }
+    header {
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: flex-start;
+	  border-bottom: 4px solid #FF6600;
+	  padding-bottom: 10px;
+	  margin-bottom: 20px;
+	}
+    .logo img {
+	  height: 55px;
+	  max-width: 100%;
+	}
+    .logo {
+	  width: 30%;
+	  text-align: center;
+	}
+    .info-cliente,
+	.empresa {
+	  width: 30%;
+	  font-size: 13px;
+	  line-height: 1.6;
+	}
+    h2 {
+      color: #003366;
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background-color: #f1f1f1;
+      color: #003366;
+    }
+    .resumen {
+      margin-top: 20px;
+      float: right;
+      width: 45%;
+    }
+    .resumen td {
+      padding: 6px 10px;
+    }
+    .resumen td:last-child {
+      text-align: right;
+    }
+    .resumen .total {
+      background: #003366;
+      color: white;
+      font-weight: bold;
+    }
+    .nota {
+      clear: both;
+      margin-top: 40px;
+      font-size: 12px;
+      color: #666;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 12px;
+      color: #555;
+      text-align: center;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+   <!-- Fila: CLIENTE + LOGO + BIDDER -->
+	<div style="
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: center;
+	  padding-bottom: 10px;
+	  margin-bottom: 20px;
+	  border-bottom: 4px solid #FF6600;
+	  gap: 20px;
+	">
+	
+	  <!-- CLIENTE -->
+	  <div style="flex: 1; font-size: 13px; text-align: left; display: flex; flex-direction: column; gap: 2px;">
+	    <div style="font-weight: bold; text-transform: uppercase;">CLIENTE</div>
+	    <div><strong th:text="${clientName}">Cliente</strong></div>
+	    <div th:text="${clientAddress}">Dirección del cliente</div>
+	    <div th:text="${clientEmail}">email@cliente.com</div>
+	    <div th:text="${clientNif}">NIF Cliente</div>
+	  </div>
+	
+	  <!-- LOGO CENTRADO Y REDUCIDO -->
+	  <div style="flex: 0 0 auto; text-align: center;">
+	    <img th:src="'data:image/jpeg;base64,' + ${logoBase64}" alt="Logo Bildding" style="height: 35px; max-width: 100px;" />
+	  </div>
+	
+	  <!-- BIDDER -->
+	  <div style="flex: 1; font-size: 13px; text-align: right; display: flex; flex-direction: column; gap: 2px;">
+	    <div style="font-weight: bold; text-transform: uppercase;">BIDDER</div>
+	    <div><strong th:text="${bidderName}">Proveedor</strong></div>
+	    <div th:text="${bidderAddress}">Dirección del proveedor</div>
+	    <div th:text="${bidderEmail}">email@proveedor.com</div>
+	    <div th:text="${bidderNif}">NIF Proveedor</div>
+	  </div>
+	
+	</div>
+
+
+    <h2>FACTURA</h2>
+    <p><strong>Nº</strong> <span th:text="${invoiceNumber}">INV-000001</span></p>
+    <p><strong>Fecha emisión:</strong> <span th:text="${invoiceDate}">2025-06-03</span></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Cantidad</th>
+          <th>Precio unitario (EUR)</th>
+          <th>Importe (EUR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="item : ${items}">
+          <td th:text="${item.name}">Servicio</td>
+          <td th:text="${item.quantity + ' ' + item.unit}">3 uds.</td>
+          <td th:text="${item.priceUnit}">8</td>
+          <td th:text="${item.amount}">100.00 €</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="resumen">
+      <tr>
+        <td>Subtotal:</td>
+        <td th:text="${subtotal} + ' €'">0.00 €</td>
+      </tr>
+      <tr>
+        <td th:utext="'IVA (' + ${ivaPercentage} + '%):'">IVA (21%)</td>
+        <td th:text="${tax} + ' €'">0.00 €</td>
+      </tr>
+      <tr class="total">
+        <td>TOTAL:</td>
+        <td th:text="${total} + ' €'">0.00 €</td>
+      </tr>
+    </table>
+
+    <div class="nota">
+      <p><strong>Forma de pago:</strong> <span th:text="${paymentMethod}">Transferencia bancaria</span></p>
+      <p><strong>Tipo de pago:</strong> <span th:text="${paymentType}"></span></p>
+    </div>
+
+    <div class="footer">
+      © Bildding - Gracias por confiar en nuestros servicios. Para cualquier duda, no dude en contactarnos.
+    </div>
+  </div>
+</body>
+</html>

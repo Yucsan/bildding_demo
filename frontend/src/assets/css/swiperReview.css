@@ -1,0 +1,14 @@
+/* Cambiar color y tamaño de los botones de navegación de Swiper */
+.swiper-button-prev,
+.swiper-button-next {
+  color: #003366 !important; /* Cambia el color al naranja que quieres */
+  width: 30px;
+  height: 30px;
+}
+
+/* Opcional: mejorar el área de clic */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 27px !important; /* Ajusta el tamaño del icono */
+  font-weight: bold;
+}

@@ -1,0 +1,65 @@
+HELP.md
+# Build output
+/target/
+
+# Maven Wrapper
+!mvnw
+!mvnw.cmd
+!.mvn/
+!.mvn/wrapper/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### Ignorar logs
+logs/
+*.log
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+# Ignorar archivos de compilación
+*.class
+*.jar
+*.war
+*.ear
+/bin/
+.env
+
+.prettierrc
+.prettierignore
+prettier.config.js
+# Ignorar archivos de configuración de Prettier
+
+# Node modules (if React frontend is inside the project)
+/node_modules/
+frontend/node_modules/
+frontend/build/
+
+### Secretos
+.env
+!.env.example
+config/*.json
+*.local.txt
+*.local.sql

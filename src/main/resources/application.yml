@@ -1,0 +1,145 @@
+spring:
+  # Los secretos se leen de variables de entorno o de un fichero .env en la raíz
+  # del proyecto (ignorado por git). Plantilla: .env.example
+  config:
+    import: optional:file:.env[.properties]
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/marketplace
+          jwk-set-uri: http://localhost:8180/realms/marketplace/protocol/openid-connect/certs
+      client:
+        registration:
+          google:
+            client-id: your-client-id
+            client-secret: your-client-secret
+            scope: email,profile
+
+  application:
+    name: bildding_web
+
+  web:
+    resources:
+      static-locations: file:./frontend/build/
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bildding_db?currentSchema=dbo}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        default_schema: dbo
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+      type:
+      descriptor:
+      sql:
+      BasicBinder: org.hibernate.type.EnumType  
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+  mail:
+    host: smtp.dondominio.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+app:
+  mail:
+    from: "${spring.mail.username}"
+    contact-to: customerservices@bildding.com
+  frontend:
+    url: http://localhost:3000
+
+recaptcha:
+  secret: ${RECAPTCHA_SECRET}
+  verify-url: https://www.google.com/recaptcha/api/siteverify
+
+oauth2:
+  client:
+    provider:
+      authorization-uri: http://auth-server/realms/marketplace/protocol/openid-connect/auth
+      token-uri: http://auth-server/realms/marketplace/protocol/openid-connect/token
+      user-info-uri: http://auth-server/realms/marketplace/protocol/openid-connect/userinfo
+      jwk-set-uri: http://auth-server/realms/marketplace/protocol/openid-connect/certs
+    registration:
+      client-id: marketplace-client
+      client-secret: your-client-secret
+      redirect-uri: http://localhost:8080/login/oauth2/code/marketplace
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000 # 24 hours in milliseconds
+
+server:
+  port: 8080
+  servlet:
+    context-path: /bildding
+
+logging:
+  level:
+    root: INFO
+    com:
+      marketplace: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# fichero para el borrado de proyectos en DRAFT
+project:
+  status:
+    draft:
+      reminder-interval-days: 7   # cada 7 días recordar draft
+      expiration-days: 90         # a los 90 días borrar draft
+    pending-bidder:
+      reminder-interval-days: 2   # cada 2 días recordar al bidder
+      max-days: 10                # a los 10 días volver a DRAFT
+    pending-client:
+      reminder-interval-days: 2   # cada 2 días recordar al cliente
+      max-days: 30                # a los 30 días volver a DRAFT
+    pending-payment:
+      reminder-interval-days: 5   # cada 5 días recordar al cliente
+      max-days: 30                # a los 30 días volver a DRAFT
+  payment:
+    reservation-init-amount: 100  # el importe en euros fijo que tiene que pagar un cliente de reserva para que el proyecto pasa a ORDERED cuando paga
+    reservation-second-percentage: 0.3 # el porcentaje que el cliente tiene que haber pagado para que el proyecto pase a IN_PROGRESS
+
+scheduling:
+  daily-notifications:
+    cron: "0 0 2 * * *"        # a las 2 AM
+    zone: "Europe/Madrid"
+
+budget:
+  commission-percentage: 20
+bidders:
+  pagination:
+    page-size: 7
+  top-bidders:
+    limit: 5
+
+google:
+  drive:
+    credentials:
+      file-path: ${GOOGLE_DRIVE_CREDENTIALS_PATH:./config/google-credentials.json}
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY}

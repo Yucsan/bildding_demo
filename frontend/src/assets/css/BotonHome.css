@@ -1,0 +1,51 @@
+.btn {
+  cursor: pointer;
+  position: relative;
+  padding: 12px 28px;
+  background: white;
+  font-size: 32px;
+  font-weight: bold;
+  border: none;
+  transition: all 0.4s ease;
+  z-index: 1;
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  color:#003366
+}
+
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transition: all 0.4s ease;
+  z-index: -1; /* 👈 muy importante: se colocan detrás */
+}
+
+/* Esquina superior izquierda */
+.btn::after {
+  top: -6px;
+  left: -6px;
+  border-top: 4px solid #FF6600;
+  border-left: 4px solid #FF6600;
+}
+
+/* Esquina inferior derecha */
+.btn::before {
+  bottom: -6px;
+  right: -6px;
+  border-bottom: 4px solid #FF6600;
+  border-right: 4px solid #FF6600;
+}
+
+.btn:hover {
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn:hover::before,
+.btn:hover::after {
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+}
