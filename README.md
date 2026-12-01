@@ -1,5 +1,7 @@
 # Bildding
 
+[English version](README.en.md)
+
 > **Reformar nunca fue tan fácil.** Marketplace que conecta a clientes que quieren reformar su casa con profesionales de la construcción verificados.
 
 ![Inicio](screenshots/log_cliente.png)
